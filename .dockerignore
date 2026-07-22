@@ -1,0 +1,13 @@
+.git
+**/.git
+.github
+.idea
+.vscode
+.env
+*.zip
+bin
+dist
+coverage.out
+common/**/build
+common/**/.cache
+common/**/__pycache__

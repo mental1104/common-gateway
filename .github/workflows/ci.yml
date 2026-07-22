@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout gateway
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          show-progress: false
+          submodules: false
+
+      - name: Checkout common Go sources at gitlink
+        shell: bash
+        run: |
+          set -euo pipefail
+          common_sha="$(git ls-tree HEAD common | awk '{print $3}')"
+          test -n "$common_sha"
+
+          rm -rf common
+          mkdir common
+          git -C common init
+          git -C common remote add origin https://github.com/mental1104/common.git
+          git -C common sparse-checkout init --cone
+          git -C common sparse-checkout set golang
+          git -C common fetch --depth 1 --filter=blob:none origin "$common_sha"
+          git -C common checkout --detach FETCH_HEAD
+
+          test "$(git -C common rev-parse HEAD)" = "$common_sha"
+          test -f common/golang/go.mod
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22.x"
+
+      - name: Run gateway tests
+        run: make test

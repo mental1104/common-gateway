@@ -1,0 +1,24 @@
+[
+  {
+    "id": "system.echo",
+    "name": "回显调用参数",
+    "description": "验证文本、文件上传、鉴权和统一调用协议。",
+    "enabled": true,
+    "accept_file": true,
+    "kind": "builtin",
+    "target": "echo",
+    "timeout_ms": 3000,
+    "max_input_bytes": 16777216
+  },
+  {
+    "id": "system.sha256",
+    "name": "SHA-256",
+    "description": "计算输入字符串和上传文件的 SHA-256。",
+    "enabled": true,
+    "accept_file": true,
+    "kind": "builtin",
+    "target": "sha256",
+    "timeout_ms": 5000,
+    "max_input_bytes": 16777216
+  }
+]
