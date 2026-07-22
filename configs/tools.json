@@ -1,0 +1,116 @@
+[
+  {
+    "id": "system.echo",
+    "name": "回显调用参数",
+    "description": "验证文本、文件上传、鉴权和统一调用协议。",
+    "enabled": true,
+    "accept_file": true,
+    "kind": "builtin",
+    "target": "echo",
+    "timeout_ms": 3000,
+    "max_input_bytes": 25165824
+  },
+  {
+    "id": "system.sha256",
+    "name": "SHA-256",
+    "description": "计算输入字符串和上传文件的 SHA-256。",
+    "enabled": true,
+    "accept_file": true,
+    "kind": "builtin",
+    "target": "sha256",
+    "timeout_ms": 5000,
+    "max_input_bytes": 25165824
+  },
+  {
+    "id": "common.go.contains",
+    "name": "Go Contains",
+    "description": "直接调用 common/golang/mental1104.Contains。前两行分别是 haystack 和 needle。",
+    "enabled": true,
+    "accept_file": false,
+    "kind": "builtin",
+    "target": "common_contains",
+    "timeout_ms": 3000,
+    "max_input_bytes": 1048576
+  },
+  {
+    "id": "native.example.echo",
+    "name": "C ABI 回显",
+    "description": "验证 Go 通过 dlopen 调用 C/C++/Rust 包装库。",
+    "enabled": true,
+    "accept_file": true,
+    "kind": "cabi",
+    "target": "example.echo",
+    "library": "/opt/gateway/lib/libgateway_example.so",
+    "timeout_ms": 5000,
+    "max_input_bytes": 25165824
+  },
+  {
+    "id": "python.common.placeholder",
+    "name": "Python common 占位",
+    "description": "启用前将 target 改成 common 仓库中接收标准 invocation 字典的函数。",
+    "enabled": false,
+    "accept_file": true,
+    "kind": "process",
+    "target": "mental1104.gateway_wrapper:invoke",
+    "command": [
+      "python3",
+      "/opt/gateway/wrappers/python/worker.py"
+    ],
+    "timeout_ms": 15000,
+    "max_input_bytes": 16777216
+  },
+  {
+    "id": "cpp.common.placeholder",
+    "name": "C++ common 占位",
+    "description": "将 gateway wrapper 链接到 common/cpp 后启用。",
+    "enabled": false,
+    "accept_file": true,
+    "kind": "cabi",
+    "target": "cpp.placeholder",
+    "library": "/opt/gateway/lib/libcommon_cpp_gateway.so",
+    "timeout_ms": 15000,
+    "max_input_bytes": 25165824
+  },
+  {
+    "id": "rust.common.placeholder",
+    "name": "Rust common 占位",
+    "description": "将 Rust wrapper 编译为 cdylib 后启用。",
+    "enabled": false,
+    "accept_file": true,
+    "kind": "cabi",
+    "target": "rust.placeholder",
+    "library": "/opt/gateway/lib/libcommon_rust_gateway.so",
+    "timeout_ms": 15000,
+    "max_input_bytes": 25165824
+  },
+  {
+    "id": "java.common.placeholder",
+    "name": "Java common 占位",
+    "description": "增加 stdin/stdout Java worker 和精简 JRE 后启用。",
+    "enabled": false,
+    "accept_file": true,
+    "kind": "process",
+    "target": "java.placeholder",
+    "command": [
+      "java",
+      "-jar",
+      "/opt/gateway/workers/common-java-worker.jar"
+    ],
+    "timeout_ms": 30000,
+    "max_input_bytes": 25165824
+  },
+  {
+    "id": "dotnet.common.placeholder",
+    "name": ".NET common 占位",
+    "description": "增加 self-contained .NET worker 后启用。",
+    "enabled": false,
+    "accept_file": true,
+    "kind": "process",
+    "target": "dotnet.placeholder",
+    "command": [
+      "/opt/gateway/workers/common-dotnet-worker"
+    ],
+    "timeout_ms": 30000,
+    "max_input_bytes": 25165824
+  }
+]

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Common Gateway</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Common Gateway</h1>
+    <p class="hint">选择工具，输入多行文本或上传一个文件。</p>
+
+    <label>
+      Bearer Token
+      <input id="token" type="password" autocomplete="current-password" placeholder="部署时配置的 GATEWAY_TOKEN">
+    </label>
+
+    <label>
+      工具
+      <select id="tool"></select>
+    </label>
+
+    <label>
+      文本（每行一项）
+      <textarea id="texts" rows="8" placeholder="第一串文本&#10;第二串文本"></textarea>
+    </label>
+
+    <label>
+      文件
+      <input id="file" type="file">
+    </label>
+
+    <button id="invoke" type="button">执行</button>
+    <pre id="output">尚未执行</pre>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
